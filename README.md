@@ -1,6 +1,38 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## INSCRIPT - 희곡 아카이브 프로젝트
+
+Playscripts, Playwrights - and Us. Archiving playscripts, shaping a new theatre community.
+
 ## Getting Started
+
+### 1. Supabase 설정
+
+프로젝트 루트에 `.env.local` 파일을 생성하고 다음 환경 변수를 설정하세요:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 2. Supabase 테이블 생성
+
+`memos` 테이블을 생성하고 다음 컬럼을 추가하세요:
+- `id` (uuid, primary key)
+- `title` (text)
+- `content` (text)
+- `username` (text)
+- `date` (timestamp)
+- `author` (text, optional)
+- `work_title` (text, optional)
+- `likes` (integer, optional)
+- `comments` (integer, optional)
+
+### 3. Supabase Storage 설정
+
+`programs` 버킷을 생성하고 `banner.png` 이미지를 업로드하세요.
+
+### 4. 개발 서버 실행
 
 First, run the development server:
 
