@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
-import Image from 'next/image';
 
 export default function ProgramBanner() {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -12,15 +11,9 @@ export default function ProgramBanner() {
   useEffect(() => {
     const loadBannerImage = async () => {
       try {
-        const { data, error } = await supabase.storage
+        const { data } = supabase.storage
           .from('programs')
           .getPublicUrl('banners.png');
-
-        if (error) {
-          setError('이미지를 불러올 수 없습니다.');
-          setLoading(false);
-          return;
-        }
 
         setImageUrl(data.publicUrl);
         setLoading(false);
@@ -34,7 +27,7 @@ export default function ProgramBanner() {
   }, []);
 
   return (
-    <section className="w-full px-30 py-20">
+    <section className="w-full px-8 py-12">
       <div className="max-w-7xl mx-auto">
         <div className='flex items-center justify-between'>
             <div className="mb-6">
